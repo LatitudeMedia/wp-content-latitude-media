@@ -33,6 +33,14 @@ set -euo pipefail
 # container — no `wp` prefix — and --env-cwd is wp-env's own flag.
 wp-env run cli --env-cwd=wp-content/plugins/ltm-core composer update -n
 
+# Yoast SEO (free) renders the JSON-LD graph that specs/seo validates. It's
+# installed but left inactive: that spec activates it for its own run only, so
+# Yoast's editor UI can't affect the other specs. The plugins dir is shared by
+# both instances, so installing once is enough. Locally, the mapped Studio
+# plugins dir already has it; pinned to the production version otherwise.
+wp-env run cli wp plugin is-installed wordpress-seo \
+	|| wp-env run cli wp plugin install wordpress-seo --version=28.9
+
 # Container names, not environment names: the development instance is served
 # by `cli`, the tests instance (port 8889) by `tests-cli`.
 for CONTAINER in cli tests-cli; do

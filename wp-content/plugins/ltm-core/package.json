@@ -23,7 +23,8 @@
 		"test:e2e:ui": "playwright test --config=playwright.config.js --ui",
 		"test:e2e:debug": "playwright test --config=playwright.config.js --debug",
 		"test:e2e:report": "playwright show-report artifacts/playwright-report",
-		"test:e2e:install": "playwright install chromium --with-deps"
+		"test:e2e:install": "playwright install chromium --with-deps",
+		"test:schema": "playwright test --config=playwright.config.js specs/seo"
 	},
 	"dependencies": {
 		"@wordpress/api-fetch": "latest",
@@ -38,6 +39,8 @@
 		"@wordpress/url": "latest"
 	},
 	"devDependencies": {
+		"@adobe/structured-data-validator": "^1.7.1",
+		"@marbec/web-auto-extractor": "^2.2.1",
 		"@wordpress/e2e-test-utils-playwright": "^1.54.0",
 		"@wordpress/env": "^11.15.0",
 		"@wordpress/scripts": "^34.0.0"
