@@ -65,7 +65,6 @@ $ltm_grid    = $ltm_create( 'glossary', 'Grid', [], [ 'post_excerpt' => 'The net
 
 $ltm_article = $ltm_create( 'post', 'Batteries on the grid' );
 update_field( Glossary::POST_ABOUT_FIELD, [ $ltm_battery ], $ltm_article );
-update_field( Glossary::POST_MENTIONS_FIELD, [ $ltm_grid ], $ltm_article );
 
 $ltm_news = $ltm_create(
 	'industry-news',
@@ -117,7 +116,6 @@ $ltm_conference = $ltm_create(
 
 update_field( Glossary::RELATED_TERMS_FIELD, [ $ltm_grid ], $ltm_battery );
 update_field( Glossary::SUBJECT_OF_FIELD, [ $ltm_article, $ltm_conference ], $ltm_battery );
-update_field( Glossary::MENTIONED_IN_FIELD, [ $ltm_news ], $ltm_battery );
 update_field( 'field_ltm_glossary_abbreviation', 'BESS', $ltm_battery );
 update_field( 'field_ltm_glossary_synonyms', [ [ 'field_ltm_glossary_synonym' => 'Grid battery' ] ], $ltm_battery );
 

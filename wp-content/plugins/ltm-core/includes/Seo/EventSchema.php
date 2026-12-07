@@ -44,7 +44,7 @@ class EventSchema {
 	 * Constructor.
 	 */
 	public function __construct() {
-		// Ahead of GlossarySchema (10), which adds `about` / `mentions` to this node.
+		// Ahead of GlossarySchema (10), which adds `about` to this node.
 		add_filter( 'wpseo_schema_graph', array( $this, 'add_graph_node' ), 5, 2 );
 	}
 

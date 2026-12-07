@@ -38,15 +38,6 @@ class Glossary {
 	const POST_ABOUT_FIELD = 'field_ltm_glossary_post_about';
 
 	/**
-	 * Post-side "Terms mentioned" field (editor sidebar): terms the post
-	 * mentions in passing. Kept in sync with MENTIONED_IN_FIELD. Output as
-	 * schema.org `mentions`.
-	 *
-	 * @var string
-	 */
-	const POST_MENTIONS_FIELD = 'field_ltm_glossary_post_mentions';
-
-	/**
 	 * Term-side "Subject of" relationship: posts about the term. Output as
 	 * the term's schema.org `subjectOf`, and listed on the term page under
 	 * "About {term}".
@@ -54,25 +45,6 @@ class Glossary {
 	 * @var string
 	 */
 	const SUBJECT_OF_FIELD = 'field_ltm_glossary_subject_of';
-
-	/**
-	 * Term-side "Mentioned in" relationship: posts that mention the term.
-	 * Listed on the term page under "Mentions {term}".
-	 *
-	 * @var string
-	 */
-	const MENTIONED_IN_FIELD = 'field_ltm_glossary_mentioned_in';
-
-	/**
-	 * Each "mention" field mapped to its "subject" counterpart on the same
-	 * screen. A pairing can be a subject or a mention, not both.
-	 *
-	 * @var array<string, string>
-	 */
-	const MENTION_FIELD_COUNTERPARTS = [
-		self::POST_MENTIONS_FIELD => self::POST_ABOUT_FIELD,
-		self::MENTIONED_IN_FIELD  => self::SUBJECT_OF_FIELD,
-	];
 
 	/**
 	 * Post types that can be linked to glossary terms.
@@ -100,41 +72,6 @@ class Glossary {
 		add_action( 'acf/include_fields', array( $this, 'register_field_group' ) );
 		add_filter( 'acf/fields/relationship/query/key=' . self::RELATED_TERMS_FIELD, array( $this, 'exclude_current_term' ), 10, 3 );
 		add_action( 'acf/validate_save_post', array( $this, 'validate_summary' ) );
-		foreach ( array_keys( self::MENTION_FIELD_COUNTERPARTS ) as $mention_field ) {
-			add_filter( 'acf/validate_value/key=' . $mention_field, array( $this, 'validate_not_also_subject' ), 10, 4 );
-		}
-	}
-
-	/**
-	 * Rejects a "mention" that's also picked as a subject on the same screen,
-	 * e.g. a term chosen in both "Subject of this content" and "Terms
-	 * mentioned". A term is either a piece's subject or a passing mention.
-	 *
-	 * @param bool|string $valid Validation result so far.
-	 * @param mixed       $value Submitted IDs for the mention field.
-	 * @param array       $field The mention field.
-	 * @param string      $input The input name.
-	 * @return bool|string
-	 */
-	public function validate_not_also_subject( $valid, $value, $field, $input ) {
-		if ( true !== $valid ) {
-			return $valid;
-		}
-
-		$counterpart = self::MENTION_FIELD_COUNTERPARTS[ $field['key'] ] ?? '';
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- ACF verifies its own nonce before validating.
-		$subjects = array_map( 'intval', (array) ( $_POST['acf'][ $counterpart ] ?? [] ) );
-		$overlap  = array_intersect( array_map( 'intval', (array) ( $value ?: [] ) ), $subjects );
-
-		if ( ! $overlap ) {
-			return $valid;
-		}
-
-		return sprintf(
-			/* translators: %s: comma-separated titles. */
-			__( 'Also chosen as a subject: %s. Pick subject or mention, not both.', 'ltm' ),
-			implode( ', ', array_map( 'get_the_title', $overlap ) )
-		);
 	}
 
 	/**
@@ -229,12 +166,10 @@ class Glossary {
 	 *
 	 * - A glossary term: the term itself, the glossary index page that lists
 	 *   it, its related terms (which list it back), and the posts it's the
-	 *   subject of or mentioned in (whose `about` / `mentions` metadata
-	 *   describes it).
-	 * - A linkable post (see LINKED_POST_TYPES): the terms it's about or
-	 *   mentions, whose pages list it under "About {term}" / "Mentions {term}"
-	 *   (and in `subjectOf` metadata). Cloudflare already purges
-	 *   the post's own URL.
+	 *   subject of (whose `about` metadata describes it).
+	 * - A linkable post (see LINKED_POST_TYPES): the terms it's about, whose
+	 *   pages list it under "About {term}" (and in `subjectOf` metadata).
+	 *   Cloudflare already purges the post's own URL.
 	 *
 	 * @param string[] $urls    URLs Cloudflare will purge.
 	 * @param int      $post_id Post that changed.
@@ -253,14 +188,10 @@ class Glossary {
 
 			$affected = array_merge(
 				self::get_stored_and_submitted_ids( $post_id, 'related_terms', self::RELATED_TERMS_FIELD ),
-				self::get_stored_and_submitted_ids( $post_id, 'subject_of', self::SUBJECT_OF_FIELD ),
-				self::get_stored_and_submitted_ids( $post_id, 'mentioned_in', self::MENTIONED_IN_FIELD )
+				self::get_stored_and_submitted_ids( $post_id, 'subject_of', self::SUBJECT_OF_FIELD )
 			);
 		} elseif ( in_array( $post_type, self::LINKED_POST_TYPES, true ) ) {
-			$affected = array_merge(
-				self::get_stored_and_submitted_ids( $post_id, 'glossary_about', self::POST_ABOUT_FIELD ),
-				self::get_stored_and_submitted_ids( $post_id, 'glossary_mentions', self::POST_MENTIONS_FIELD )
-			);
+			$affected = self::get_stored_and_submitted_ids( $post_id, 'glossary_about', self::POST_ABOUT_FIELD );
 		} else {
 			return $urls;
 		}
@@ -347,21 +278,14 @@ class Glossary {
 	}
 
 	/**
-	 * The published glossary terms a post is about and mentions, each in the
-	 * order the editor picked them. A term in both lists counts as a subject.
+	 * IDs of the published glossary terms a post is about, in the order the
+	 * editor picked them.
 	 *
 	 * @param int $post_id A post of one of LINKED_POST_TYPES.
-	 * @return array{about: int[], mentions: int[]}
+	 * @return int[]
 	 */
 	public static function get_post_terms( $post_id ) {
-		$has_acf  = function_exists( 'get_field' );
-		$about    = self::published_ids( $has_acf ? get_field( 'glossary_about', $post_id, false ) : [] );
-		$mentions = self::published_ids( $has_acf ? get_field( 'glossary_mentions', $post_id, false ) : [] );
-
-		return [
-			'about'    => $about,
-			'mentions' => array_values( array_diff( $mentions, $about ) ),
-		];
+		return self::published_ids( function_exists( 'get_field' ) ? get_field( 'glossary_about', $post_id, false ) : [] );
 	}
 
 	/**
@@ -376,25 +300,10 @@ class Glossary {
 	}
 
 	/**
-	 * IDs of the published posts that mention a term, newest first. Posts the
-	 * term is also the subject of are left out.
-	 *
-	 * @param int $term_id Glossary term post ID.
-	 * @param int $limit   Maximum number of posts, or -1 for all.
-	 * @return int[]
-	 */
-	public static function get_mentioned_in_ids( $term_id, $limit = -1 ) {
-		$ids = self::get_term_post_ids( $term_id, 'mentioned_in', -1 );
-		$ids = array_values( array_diff( $ids, self::get_subject_of_ids( $term_id ) ) );
-
-		return -1 === $limit ? $ids : array_slice( $ids, 0, $limit );
-	}
-
-	/**
 	 * Published posts in one of a term's post relationships, newest first.
 	 *
 	 * @param int    $term_id    Glossary term post ID.
-	 * @param string $field_name `subject_of` or `mentioned_in`.
+	 * @param string $field_name Relationship field name, e.g. `subject_of`.
 	 * @param int    $limit      Maximum number of posts, or -1 for all.
 	 * @return int[]
 	 */
@@ -437,7 +346,7 @@ class Glossary {
 
 	/**
 	 * Registers the "Glossary term" field group, and the "Glossary terms"
-	 * sidebar group (subject / mentions) on linkable posts.
+	 * sidebar group (subject) on linkable posts.
 	 */
 	public function register_field_group() {
 		acf_add_local_field_group(array(
@@ -508,19 +417,6 @@ class Glossary {
 					'bidirectional' => 1,
 					'bidirectional_target' => array( self::POST_ABOUT_FIELD ),
 				),
-				array(
-					'key' => self::MENTIONED_IN_FIELD,
-					'label' => 'Mentioned in',
-					'name' => 'mentioned_in',
-					'type' => 'relationship',
-					'instructions' => 'Content that mentions this term in passing. The newest 5 are listed on this term\'s page under "Mentions [term]". Same links as "Terms mentioned" in each one\'s editor sidebar. Each piece goes in one list or the other, not both.',
-					'post_type' => self::LINKED_POST_TYPES,
-					'post_status' => array( 'publish' ),
-					'filters' => array( 'search', 'post_type' ),
-					'return_format' => 'id',
-					'bidirectional' => 1,
-					'bidirectional_target' => array( self::POST_MENTIONS_FIELD ),
-				),
 			),
 			'location' => array(
 				array(
@@ -554,21 +450,6 @@ class Glossary {
 					'return_format' => 'id',
 					'bidirectional' => 1,
 					'bidirectional_target' => array( self::SUBJECT_OF_FIELD ),
-				),
-				array(
-					'key' => self::POST_MENTIONS_FIELD,
-					'label' => 'Terms mentioned',
-					'name' => 'glossary_mentions',
-					'type' => 'post_object',
-					'instructions' => 'Terms mentioned in passing (schema.org "mentions"). Lists this piece under "Mentions [term]" on each term\'s page. Not shown on this piece\'s own page. A term goes in one list or the other, not both.',
-					'post_type' => array( $this->name ),
-					'post_status' => array( 'publish' ),
-					'multiple' => 1,
-					'allow_null' => 1,
-					'ui' => 1,
-					'return_format' => 'id',
-					'bidirectional' => 1,
-					'bidirectional_target' => array( self::MENTIONED_IN_FIELD ),
 				),
 			),
 			'location' => array_map(

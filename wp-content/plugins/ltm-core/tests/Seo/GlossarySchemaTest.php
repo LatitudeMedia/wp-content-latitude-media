@@ -105,13 +105,11 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 		$this->assertSame( [ '@id' => get_permalink( $page ) . '#definedtermset' ], $webpage['mainEntity'] );
 	}
 
-	public function test_post_terms_go_on_the_article_node_as_about_and_mentions() {
+	public function test_post_terms_go_on_the_article_node_as_about() {
 		$this->create_index_page();
 		$subject = self::factory()->post->create( [ 'post_type' => 'glossary', 'post_title' => 'Battery' ] );
-		$mention = self::factory()->post->create( [ 'post_type' => 'glossary', 'post_title' => 'Grid' ] );
 		$post    = self::factory()->post->create();
 		update_post_meta( $post, 'glossary_about', [ (string) $subject ] );
-		update_post_meta( $post, 'glossary_mentions', [ (string) $mention ] );
 
 		$graph = $this->schema->add_post_term_properties(
 			[
@@ -123,7 +121,7 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 
 		$this->assertArrayNotHasKey( 'about', $graph[0], 'The WebPage is left alone when there is an Article.' );
 		$this->assertSame( [ $this->schema->build_term_reference( $subject ) ], $graph[1]['about'] );
-		$this->assertSame( [ $this->schema->build_term_reference( $mention ) ], $graph[1]['mentions'] );
+		$this->assertArrayNotHasKey( 'mentions', $graph[1] );
 		$this->assertSame(
 			[
 				'@type'            => 'DefinedTerm',
@@ -154,7 +152,7 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 	public function test_event_terms_go_on_the_event_node() {
 		$term  = self::factory()->post->create( [ 'post_type' => 'glossary' ] );
 		$event = self::factory()->post->create( [ 'post_type' => 'events' ] );
-		update_post_meta( $event, 'glossary_mentions', [ (string) $term ] );
+		update_post_meta( $event, 'glossary_about', [ (string) $term ] );
 
 		$graph = $this->schema->add_post_term_properties(
 			[
@@ -164,8 +162,8 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 			$event
 		);
 
-		$this->assertArrayNotHasKey( 'mentions', $graph[0] );
-		$this->assertSame( [ $this->schema->build_term_reference( $term ) ], $graph[1]['mentions'] );
+		$this->assertArrayNotHasKey( 'about', $graph[0] );
+		$this->assertSame( [ $this->schema->build_term_reference( $term ) ], $graph[1]['about'] );
 	}
 
 	public function test_post_without_terms_is_untouched() {
@@ -178,12 +176,12 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 	public function test_graph_filter_adds_post_terms_on_a_linked_post_page() {
 		$term = self::factory()->post->create( [ 'post_type' => 'glossary' ] );
 		$post = self::factory()->post->create();
-		update_post_meta( $post, 'glossary_mentions', [ (string) $term ] );
+		update_post_meta( $post, 'glossary_about', [ (string) $term ] );
 		$this->go_to( get_permalink( $post ) );
 
 		$graph = $this->schema->add_graph_nodes( [ [ '@type' => 'WebPage', '@id' => get_permalink( $post ) ] ] );
 
-		$this->assertSame( get_permalink( $term ) . '#definedterm', $graph[0]['mentions'][0]['@id'] );
+		$this->assertSame( get_permalink( $term ) . '#definedterm', $graph[0]['about'][0]['@id'] );
 	}
 
 	public function test_defined_term_lists_the_pieces_it_is_the_subject_of() {
@@ -191,9 +189,7 @@ class GlossarySchemaTest extends WP_UnitTestCase {
 		$term    = self::factory()->post->create( [ 'post_type' => 'glossary', 'post_title' => 'Battery' ] );
 		$article = self::factory()->post->create( [ 'post_title' => 'Storage story', 'post_date' => '2026-02-01 00:00:00' ] );
 		$event   = self::factory()->post->create( [ 'post_type' => 'events', 'post_title' => 'Storage summit', 'post_date' => '2026-05-01 00:00:00' ] );
-		$mention = self::factory()->post->create();
 		update_post_meta( $term, 'subject_of', [ (string) $article, (string) $event ] );
-		update_post_meta( $term, 'mentioned_in', [ (string) $mention ] );
 
 		$node = $this->schema->build_defined_term( $term );
 		delete_option( 'wpseo_titles' );

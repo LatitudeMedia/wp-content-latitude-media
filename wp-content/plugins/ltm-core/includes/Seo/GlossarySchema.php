@@ -12,11 +12,10 @@ use LTMCore\PostTypes\Glossary;
  * - the page holding the glossary index block gets a DefinedTermSet listing
  *   every term, and its WebPage points at that;
  * - posts, podcasts, industry news, resources and events linked to terms in
- *   their editor sidebar get `about` (terms they're the subject of) and
- *   `mentions` (terms mentioned in passing) on their Article node (or an
- *   event's Event node, from EventSchema), or on their WebPage when there's
- *   neither; the term's DefinedTerm lists the pieces it's the subject of as
- *   `subjectOf`.
+ *   their editor sidebar get `about` (terms they're the subject of) on their
+ *   Article node (or an event's Event node, from EventSchema), or on their
+ *   WebPage when there's neither; the term's DefinedTerm lists the pieces
+ *   it's the subject of as `subjectOf`.
  *
  * Terms reference the set by `@id` (`inDefinedTermSet`) and vice versa.
  *
@@ -54,10 +53,10 @@ class GlossarySchema {
 	}
 
 	/**
-	 * Adds `about` / `mentions` DefinedTerm references for a post's linked
-	 * glossary terms to its Article node (Yoast `@id` ending `#article`) or
-	 * Event node (`#event`, from EventSchema), or to its WebPage node when the
-	 * graph has neither.
+	 * Adds `about` DefinedTerm references for a post's linked glossary terms
+	 * to its Article node (Yoast `@id` ending `#article`) or Event node
+	 * (`#event`, from EventSchema), or to its WebPage node when the graph has
+	 * neither.
 	 *
 	 * @param array $graph   Yoast's schema graph nodes.
 	 * @param int   $post_id The post being viewed.
@@ -65,7 +64,7 @@ class GlossarySchema {
 	 */
 	public function add_post_term_properties( $graph, $post_id ) {
 		$terms = Glossary::get_post_terms( $post_id );
-		if ( ! $terms['about'] && ! $terms['mentions'] ) {
+		if ( ! $terms ) {
 			return $graph;
 		}
 
@@ -75,17 +74,11 @@ class GlossarySchema {
 			return $graph;
 		}
 
-		foreach ( [ 'about', 'mentions' ] as $property ) {
-			if ( ! $terms[ $property ] ) {
-				continue;
-			}
+		$existing = $graph[ $target ]['about'] ?? [];
+		// A single node (an associative array) becomes the first list item.
+		$existing = ( $existing && ! array_is_list( $existing ) ) ? [ $existing ] : (array) $existing;
 
-			$existing = $graph[ $target ][ $property ] ?? [];
-			// A single node (an associative array) becomes the first list item.
-			$existing = ( $existing && ! array_is_list( $existing ) ) ? [ $existing ] : (array) $existing;
-
-			$graph[ $target ][ $property ] = array_merge( $existing, array_map( [ $this, 'build_term_reference' ], $terms[ $property ] ) );
-		}
+		$graph[ $target ]['about'] = array_merge( $existing, array_map( [ $this, 'build_term_reference' ], $terms ) );
 
 		return $graph;
 	}
