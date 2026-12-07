@@ -1,0 +1,144 @@
+@use "../core/core_loader" as *;
+
+.glossary-term {
+    margin: 48px 0 64px;
+    color: $primary-dark-blue;
+
+    &__breadcrumbs {
+        margin-bottom: 24px;
+        font-family: $inter;
+        @include fontSize(14px);
+        color: $primary-dark-blue;
+
+        a {
+            color: $primary-pink;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .breadcrumb_last {
+            font-weight: 400;
+        }
+    }
+
+    &__back {
+        display: inline-block;
+        margin-bottom: 24px;
+        font-family: $inter;
+        @include fontSize(14px);
+        font-weight: 600;
+        color: $primary-pink;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__title {
+        font-family: $lora;
+        margin: 0 0 16px;
+    }
+
+    &__abbr {
+        font-weight: 400;
+        color: $primary-pink;
+    }
+
+    &__summary {
+        font-family: $inter;
+        @include fontSize(20px);
+        line-height: 30px;
+        margin: 0 0 16px;
+    }
+
+    &__synonyms {
+        font-family: $inter;
+        @include fontSize(16px);
+        margin: 0 0 32px;
+
+        .label {
+            font-weight: 600;
+        }
+    }
+
+    &__definition {
+        font-family: $inter;
+        @include fontSize(18px);
+        line-height: 28px;
+        padding-top: 32px;
+        border-top: 1px solid $pink_category_bg;
+
+        a {
+            color: $primary-pink;
+        }
+    }
+
+    // "About {term}", full width below the main column and sidebar.
+    &__linked {
+        margin-top: 48px;
+
+        .glossary-term-posts {
+            margin-bottom: 0;
+        }
+    }
+
+    &__related {
+        padding: 24px;
+        background: $pink_category_bg;
+
+        h2 {
+            font-family: $lora;
+            @include fontSize(20px);
+            margin: 0 0 16px;
+            letter-spacing: normal; // Undo the theme's global h2 -2px.
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+        }
+
+        a {
+            font-family: $inter;
+            @include fontSize(16px);
+            font-weight: 600;
+            color: $primary-dark-blue;
+
+            &:hover {
+                color: $primary-pink;
+            }
+        }
+    }
+}
+
+// "About {term}" list on term pages (from the `subject_of` field), styled
+// like the editor's picks block.
+.glossary-term-posts {
+    @include editorsPickBlock;
+
+    // No tinted panel here: the blocks sit flush in the sidebar column.
+    & {
+        background-color: transparent;
+    }
+
+    .editors-picks-block-wrapper {
+        padding: 0;
+
+        // The heading is an <h2> (the homepage block uses a <div>), so undo
+        // the theme's global h2 letter-spacing of -2px.
+        .bordered-title {
+            margin-top: 0;
+            letter-spacing: normal;
+        }
+    }
+}
+

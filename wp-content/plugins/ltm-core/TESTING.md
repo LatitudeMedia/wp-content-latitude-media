@@ -30,6 +30,7 @@ npm run test:e2e         # Playwright (starts wp-env automatically if needed)
 npm run test:e2e:ui      # interactive UI mode
 npm run test:e2e:debug   # step through with the inspector
 npm run test:e2e:report  # open the last HTML report
+npm run test:schema      # only the structured-data (JSON-LD) spec, see below
 ```
 
 The Studio site on port 8881 is completely separate and is never touched by the test suites.
@@ -189,6 +190,30 @@ Fixing this properly means enabling ACF local JSON (`acf/settings/save_json`) an
 exported field groups, after which they auto-sync into any fresh install. Until then, treat
 sponsor/sponsored assertions as unverified in E2E and rely on the PHPUnit suite, which sets term
 meta directly.
+
+## Structured data (JSON-LD)
+
+`specs/seo/structured-data.spec.js` fetches each page type whose schema `includes/Seo/*` changes, as
+a logged-out visitor, and validates its JSON-LD with
+[`@adobe/structured-data-validator`](https://github.com/adobe/structured-data-validator). The pages
+are a glossary index page, a glossary term, a post linking terms, industry news, a sponsored
+resource, a webinar and a conference. `specs/seo/fixtures/seed.php` creates them and the spec
+deletes them afterwards. It runs as part of `npm run test:e2e` (so in CI) or alone with
+`npm run test:schema`.
+
+- **What fails:** any validator `ERROR`, and any property schema.org doesn't define (typos). Other
+  warnings are attached to the Playwright report. Each test also requires its expected root
+  `@type`s, so a missing node fails rather than validating nothing.
+- **What it can't check:** the validator only has rule sets for some types (BreadcrumbList,
+  Organization, Person, ImageObject, …). For Event, DefinedTerm and NewsArticle it checks that each
+  type and property exists, not that Google's required fields are there or that `@id` references
+  resolve. The PHPUnit tests in `tests/Seo/` cover node contents.
+- **Yoast:** the graph comes from Yoast SEO (free), which the after-start scripts install (pinned
+  to production's version) but leave inactive. The spec activates it for its own run only. Yoast
+  Premium and Yoast News need licences and aren't covered.
+- **schema.org vocabulary:** pinned by `SCHEMA_ORG_VERSION` in the spec, downloaded from the
+  schemaorg GitHub releases on first run and cached in `node_modules/.cache/`. To move to a new
+  release, change the constant.
 
 ## Coverage
 

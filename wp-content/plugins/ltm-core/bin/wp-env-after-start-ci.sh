@@ -26,6 +26,10 @@ fi
 # needs installing once.
 wp-env run cli --env-cwd=wp-content/plugins/ltm-core composer install -n
 
+# Yoast SEO (free) for specs/seo — see bin/wp-env-after-start.sh.
+wp-env run cli wp --allow-root plugin is-installed wordpress-seo \
+	|| wp-env run cli wp --allow-root plugin install wordpress-seo --version=28.9
+
 for CONTAINER in cli tests-cli; do
 	echo "[ltm-core] Configuring '${CONTAINER}' container..."
 
