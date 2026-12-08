@@ -331,6 +331,24 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'buttonBackground' => array(
+				'type' => 'string'
+			),
+			'buttonTextColor' => array(
+				'type' => 'string'
+			),
+			'linkHoverTextColor' => array(
+				'type' => 'string'
+			),
+			'linkHoverBackground' => array(
+				'type' => 'string'
 			)
 		),
 		'supports' => array(
@@ -698,7 +716,7 @@ return array(
 		'title' => 'Glossary Index',
 		'category' => 'ltm-common-blocks',
 		'icon' => 'book-alt',
-		'description' => 'A–Z list of every published glossary term, with a live search field. The page holding this block is the glossary\'s DefinedTermSet for search engines.',
+		'description' => 'A-Z list of every published glossary term, with a live search field. The page holding this block is the glossary\'s DefinedTermSet for search engines.',
 		'keywords' => array(
 			'glossary',
 			'terms',

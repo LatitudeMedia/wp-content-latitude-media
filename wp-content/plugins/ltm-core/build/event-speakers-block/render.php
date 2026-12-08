@@ -27,16 +27,19 @@ if ( ! $display && ! is_admin() ) {
 	return;
 }
 
-if ( empty( $speakers ) ) {
+// The editor still renders the empty shell (title and its bottom border) so the
+// block stays visible and selectable before any speakers are added.
+if ( empty( $speakers ) && ! is_admin() ) {
 	return;
 }
 
 // Mirrors the theme's get_published_posts_by_ids() / curated_query() behaviour:
 // published only, ordered by the editor's chosen order, no pagination.
+// An empty post__in matches every speaker, so an empty selection queries [0].
 $speakers_posts = new WP_Query(
 	[
 		'post_type'           => 'speakers',
-		'post__in'            => $speakers,
+		'post__in'            => $speakers ?: [ 0 ],
 		'orderby'             => 'post__in',
 		'post_status'         => 'publish',
 		'posts_per_page'      => -1,
@@ -44,7 +47,7 @@ $speakers_posts = new WP_Query(
 	]
 );
 
-if ( ! $speakers_posts->have_posts() ) {
+if ( ! $speakers_posts->have_posts() && ! is_admin() ) {
 	return;
 }
 

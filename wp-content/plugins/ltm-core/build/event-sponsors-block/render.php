@@ -33,7 +33,9 @@ if ( ! $display && ! is_admin() ) {
 	return;
 }
 
-if ( empty( $sponsors_category ) ) {
+// The editor still renders the empty shell (title and its bottom border) so the
+// block stays visible and selectable before any sponsors are added.
+if ( empty( $sponsors_category ) && ! is_admin() ) {
 	return;
 }
 

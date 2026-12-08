@@ -33,12 +33,34 @@ $block_classes = array_filter(
 	]
 );
 
+// Custom style: colors come from the block's own attributes (set in
+// editor.js), exposed as CSS custom properties that style.scss reads.
+$custom_style = '';
+if ( in_array( 'is-style-custom', explode( ' ', $block['className'] ?? '' ), true ) ) {
+	$custom_colors = [
+		'buttonBackground'    => '--nav-button-bg-color',
+		'buttonTextColor'     => '--nav-button-text-color',
+		'linkHoverTextColor'  => '--nav-link-hover-text-color',
+		'linkHoverBackground' => '--nav-link-hover-bg-color',
+	];
+
+	foreach ( $custom_colors as $attribute => $property ) {
+		$color = sanitize_hex_color( $block[ $attribute ] ?? '' );
+		if ( $color ) {
+			$custom_style .= "{$property}: {$color};";
+		}
+	}
+}
+
 $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
-		[
-			'class' => implode( ' ', $block_classes ),
-			'id'    => $block['anchor'] ?: '',
-		]
+		array_filter(
+			[
+				'class' => implode( ' ', $block_classes ),
+				'id'    => $block['anchor'] ?: '',
+				'style' => $custom_style,
+			]
+		)
 	)
 );
 

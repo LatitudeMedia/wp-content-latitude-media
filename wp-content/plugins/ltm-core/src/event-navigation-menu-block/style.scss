@@ -47,6 +47,22 @@
       background-color: $primary-pink !important;
     }
   }
+  // Colors set per block in the editor; render.php emits the properties.
+  // `.navigation-menu-wrapper` is needed to outrank the base .nav-button rule
+  // below, which has otherwise-equal specificity and comes later.
+  &.is-style-custom {
+    .navigation-menu-wrapper .buttons-container .nav-button {
+      background-color: var(--nav-button-bg-color, $green);
+      color: var(--nav-button-text-color, $white);
+    }
+    // Fallbacks match the un-hovered link, so an unset color means no change.
+    // The base `a.active:hover` rule's !important keeps the active link as is,
+    // same as the Pink/Blue styles.
+    .navigation-menu-links a:hover {
+      background-color: var(--nav-link-hover-bg-color, transparent);
+      color: var(--nav-link-hover-text-color, $primary-dark-blue);
+    }
+  }
   &.hide-buttons-mobile {
     .buttons-container {
       @include below_mob {

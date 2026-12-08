@@ -23,7 +23,15 @@ const LINKS = [
 	{ title: 'Contact', anchor: 'contactus' },
 ];
 
-const blockMarkup = ( { display = '1', className } = {} ) => {
+// Block attributes set by the Custom style's color panels (editor.js).
+const CUSTOM_COLORS = {
+	buttonBackground: '#123456',
+	buttonTextColor: '#fedcba',
+	linkHoverTextColor: '#112233',
+	linkHoverBackground: '#aabbcc',
+};
+
+const blockMarkup = ( { display = '1', className, extraAttrs = {} } = {} ) => {
 	const data = {
 		navigation_links: LINKS.length,
 		_navigation_links: 'field_693f9e96e2b85',
@@ -51,6 +59,7 @@ const blockMarkup = ( { display = '1', className } = {} ) => {
 		data,
 		mode: 'preview',
 		...( className ? { className } : {} ),
+		...extraAttrs,
 	};
 
 	return [
@@ -143,6 +152,46 @@ test.describe( 'Event navigation menu block frontend', () => {
 		await expect
 			.poll( () => page.evaluate( () => window.scrollY ) )
 			.toBeGreaterThan( 500 );
+	} );
+
+	test( 'Custom style applies the chosen button and link hover colors', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const event = await createEvent(
+			requestUtils,
+			'Custom Colors Nav Menu Event',
+			blockMarkup( { className: 'is-style-custom', extraAttrs: CUSTOM_COLORS } )
+		);
+
+		await page.goto( event.link );
+
+		const block = page.locator( '.wp-block-acf-event-navigation-menu-block' );
+
+		const button = block.locator( '.nav-button' );
+		await expect( button ).toHaveCSS( 'background-color', 'rgb(18, 52, 86)' );
+		await expect( button ).toHaveCSS( 'color', 'rgb(254, 220, 186)' );
+
+		const link = block.locator( '.navigation-menu-links a' ).first();
+		await link.hover();
+		await expect( link ).toHaveCSS( 'background-color', 'rgb(170, 187, 204)' );
+		await expect( link ).toHaveCSS( 'color', 'rgb(17, 34, 51)' );
+	} );
+
+	test( 'custom colors are ignored unless the Custom style is selected', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		const event = await createEvent(
+			requestUtils,
+			'Stale Colors Nav Menu Event',
+			blockMarkup( { className: 'is-style-pink-theme', extraAttrs: CUSTOM_COLORS } )
+		);
+
+		await page.goto( event.link );
+
+		const block = page.locator( '.wp-block-acf-event-navigation-menu-block' );
+		await expect( block ).not.toHaveAttribute( 'style', /--nav-/ );
 	} );
 
 	test( 'renders nothing on the frontend when display is off', async ( {
