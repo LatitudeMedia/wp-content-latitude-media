@@ -12,7 +12,8 @@ namespace LTMCore\Seo;
  *
  * Conferences also get the properties Google's Event rich result uses
  * (venue address, offers, status, images) from their "Google event details"
- * fields. Other event types keep the base node.
+ * fields, once the required address fields are filled in. Other event types,
+ * and conferences missing any of them, keep the base node.
  *
  * @see https://schema.org/Event
  * @package LTMCore
@@ -131,6 +132,9 @@ class EventSchema {
 	 * event details" fields (see Events::register_google_event_field_group()).
 	 * Merged over the base node, so a null leaves that property out.
 	 *
+	 * Returns [] unless every required (`ltm_required`) address field is
+	 * filled in, since Google won't show the rich result without them.
+	 *
 	 * @see https://developers.google.com/search/docs/appearance/structured-data/event
 	 *
 	 * @param int    $post_id Conference event post ID.
@@ -142,28 +146,27 @@ class EventSchema {
 			return trim( (string) get_post_meta( $post_id, $key, true ) );
 		};
 
-		$properties = [];
+		$address = [
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => $meta( 'seo_street_address' ),
+			'addressLocality' => $meta( 'seo_city' ) ?: $meta( 'location' ),
+			'addressRegion'   => $meta( 'seo_region' ),
+			'postalCode'      => $meta( 'seo_postal_code' ),
+			'addressCountry'  => $meta( 'seo_country' ),
+		];
+		if ( in_array( '', $address, true ) ) {
+			return [];
+		}
 
-		$address = array_filter(
-			[
-				'@type'           => 'PostalAddress',
-				'streetAddress'   => $meta( 'seo_street_address' ),
-				'addressLocality' => $meta( 'seo_city' ) ?: $meta( 'location' ),
-				'addressRegion'   => $meta( 'seo_region' ),
-				'postalCode'      => $meta( 'seo_postal_code' ),
-				'addressCountry'  => $meta( 'seo_country' ),
-			]
-		);
-		// Country defaults to US, so it alone isn't an address.
-		if ( isset( $address['streetAddress'] ) || isset( $address['addressLocality'] ) ) {
-			$properties['location'] = array_filter(
+		$properties = [
+			'location' => array_filter(
 				[
 					'@type'   => 'Place',
 					'name'    => $meta( 'seo_venue_name' ),
 					'address' => $address,
 				]
-			);
-		}
+			),
+		];
 
 		$status                    = $meta( 'seo_event_status' ) ?: 'EventScheduled';
 		$properties['eventStatus'] = 'https://schema.org/' . $status;

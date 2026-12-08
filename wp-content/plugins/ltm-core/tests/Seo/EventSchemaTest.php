@@ -146,15 +146,26 @@ class EventSchemaTest extends WP_UnitTestCase {
 		);
 	}
 
+	/**
+	 * The required Google event address fields, filled in.
+	 */
+	const ADDRESS = [
+		'seo_street_address' => '1 Market St',
+		'seo_city'           => 'San Francisco',
+		'seo_region'         => 'CA',
+		'seo_postal_code'    => '94105',
+		'seo_country'        => 'US',
+	];
+
 	public function test_conference_defaults_and_city_fallback() {
 		$event = $this->create_event(
 			[
 				'start_date'       => '2026-04-13 09:00:00',
 				'event_type'       => 'conference',
 				'location'         => 'San Francisco',
-				'seo_country'      => 'US',
+				'seo_city'         => '',
 				'seo_ticket_price' => '0',
-			]
+			] + self::ADDRESS
 		);
 		$context            = $this->context();
 		$context->has_image = true;
@@ -164,7 +175,14 @@ class EventSchemaTest extends WP_UnitTestCase {
 		$this->assertSame(
 			[
 				'@type'   => 'Place',
-				'address' => [ '@type' => 'PostalAddress', 'addressLocality' => 'San Francisco', 'addressCountry' => 'US' ],
+				'address' => [
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => '1 Market St',
+					'addressLocality' => 'San Francisco',
+					'addressRegion'   => 'CA',
+					'postalCode'      => '94105',
+					'addressCountry'  => 'US',
+				],
 			],
 			$node['location']
 		);
@@ -178,13 +196,32 @@ class EventSchemaTest extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'previousStartDate', $node );
 	}
 
-	public function test_conference_without_price_or_address_has_no_offers_or_location() {
-		$event = $this->create_event( [ 'start_date' => '2026-04-13 09:00:00', 'event_type' => 'conference', 'seo_country' => 'US' ] );
+	public function test_conference_without_price_has_no_offers() {
+		$event = $this->create_event( [ 'start_date' => '2026-04-13 09:00:00', 'event_type' => 'conference' ] + self::ADDRESS );
 
 		$node = $this->schema->build_event( $event, $this->context() );
 
 		$this->assertArrayNotHasKey( 'offers', $node );
-		$this->assertArrayNotHasKey( 'location', $node, 'A country on its own is not an address.' );
+	}
+
+	public function test_conference_missing_a_required_address_field_gets_only_the_base_node() {
+		$meta = [
+			'start_date'       => '2026-04-13 09:00:00',
+			'event_type'       => 'conference',
+			'location'         => 'San Francisco',
+			'seo_ticket_price' => '50',
+		] + self::ADDRESS;
+
+		foreach ( [ 'seo_street_address', 'seo_region', 'seo_postal_code', 'seo_country' ] as $key ) {
+			$node = $this->schema->build_event( $this->create_event( [ $key => ' ' ] + $meta ), $this->context() );
+
+			$this->assertArrayNotHasKey( 'offers', $node, $key );
+			$this->assertArrayNotHasKey( 'eventStatus', $node, $key );
+			$this->assertSame( [ '@type' => 'Place', 'name' => 'San Francisco', 'address' => 'San Francisco' ], $node['location'], $key );
+		}
+
+		$node = $this->schema->build_event( $this->create_event( [ 'seo_city' => '', 'location' => '' ] + $meta ), $this->context() );
+		$this->assertArrayNotHasKey( 'eventStatus', $node, 'City is missing when Location is blank too.' );
 	}
 
 	public function test_only_rescheduled_conferences_get_a_previous_start_date() {
@@ -193,7 +230,7 @@ class EventSchemaTest extends WP_UnitTestCase {
 			'timezone'                => 'ET',
 			'event_type'              => 'conference',
 			'seo_previous_start_date' => '2026-05-10 09:00:00',
-		];
+		] + self::ADDRESS;
 
 		$node = $this->schema->build_event( $this->create_event( $meta + [ 'seo_event_status' => 'EventRescheduled' ] ), $this->context() );
 		$this->assertSame( 'https://schema.org/EventRescheduled', $node['eventStatus'] );
