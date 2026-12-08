@@ -367,7 +367,7 @@ class Glossary {
 					'label' => 'Definition',
 					'name' => 'definition',
 					'type' => 'wysiwyg',
-					'required' => 1,
+					'required' => 0,
 					'tabs' => 'all',
 					'toolbar' => 'full',
 					'media_upload' => 0,

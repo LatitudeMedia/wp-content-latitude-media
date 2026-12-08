@@ -265,6 +265,7 @@ class GlossaryTest extends WP_UnitTestCase {
 
 		$this->assertSame( 0, $fields[0]['required'] );
 		$this->assertNotEmpty( $fields[0]['instructions'] );
+		$this->assertSame( 0, $fields[1]['required'], 'Definition is optional.' );
 		$this->assertSame( 'synonym', $fields[2]['sub_fields'][0]['name'] );
 		$this->assertSame( [ 'glossary' ], $fields[3]['post_type'] );
 		$this->assertSame( 1, $fields[3]['bidirectional'] );
