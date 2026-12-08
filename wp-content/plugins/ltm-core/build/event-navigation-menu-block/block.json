@@ -24,8 +24,26 @@
     {
       "name": "blue-theme",
       "label": "Blue"
+    },
+    {
+      "name": "custom",
+      "label": "Custom"
     }
   ],
+  "attributes": {
+    "buttonBackground": {
+      "type": "string"
+    },
+    "buttonTextColor": {
+      "type": "string"
+    },
+    "linkHoverTextColor": {
+      "type": "string"
+    },
+    "linkHoverBackground": {
+      "type": "string"
+    }
+  },
   "supports": {
     "anchor": true,
     "spacing": {
