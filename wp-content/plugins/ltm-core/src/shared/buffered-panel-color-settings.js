@@ -8,6 +8,16 @@
  * picker re-emits a stale value when that lands during a drag. Seen on
  * acf/event-navigation-menu-block's color panels as well as the heading line
  * color; local state alone does not help, only fewer block writes does.
+ * (Measured with a headless drag: unbuffered, one drag made 56 block writes,
+ * 42 of them reverting to an earlier color, ending on #ffffff; local state
+ * with immediate writes still reverted 44 times; buffered, one write, the
+ * right color.)
+ *
+ * Swapping in WordPress's own ColorPalette would not avoid this: its "custom
+ * color" picker is the same 7.2 ColorPicker, so it flickers the same way and
+ * would need this same buffering. PanelColorSettings is kept because it also
+ * pulls in the theme palette and theme.json color settings itself and renders
+ * each color as a compact dropdown row rather than an always-open swatch grid.
  *
  * So the picker is driven by local state, and changes reach the setting's
  * real onChange after BUFFER_MS of quiet. Clearing (undefined) is written

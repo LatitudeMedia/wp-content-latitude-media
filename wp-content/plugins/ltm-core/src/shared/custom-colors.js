@@ -16,8 +16,17 @@
  * ACF renders these blocks in `preview` mode, so there is no edit component of
  * our own to hang the panels off; the `editor.BlockEdit` filter wraps ACF's.
  * Same approach as event-navigation-menu-block/editor.js. The pickers are
- * BufferedPanelColorSettings rather than PanelColorSettings -- see there for
- * the drag flicker it avoids.
+ * BufferedPanelColorSettings rather than PanelColorSettings or ColorPalette --
+ * see there for the drag flicker it avoids.
+ *
+ * Why JS at all, rather than a no-JS option:
+ *
+ *  - An ACF `color_picker` field would sit with the block's other ACF fields
+ *    in the Settings tab, not under Styles, and ACF's conditional logic can't
+ *    see the selected block style, so it couldn't be limited to Custom.
+ *  - block.json `supports.color` only offers text / background / link colors,
+ *    applied core's way; it has no "heading line" or "all themed elements"
+ *    color and can't be hidden outside Custom.
  *
  * The panels sit directly under the block-style picker, above any other
  * `group="styles"` panel (e.g. event-agenda-v2's "Agenda menu"). That slot
