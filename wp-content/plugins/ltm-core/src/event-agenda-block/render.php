@@ -10,11 +10,13 @@
  * is a two-column list of schedule rows with no day tabs, and the events still
  * using it (Transition-AI 2024 / 2025, Transition-AI: Boston / New York) are
  * past events whose pages must keep looking exactly as they do. So unlike the
- * other blocks migrated out of the theme, this one registers no block `styles`:
- * the `green` classes below stay hardcoded as the theme template had them, and
- * no `className` is threaded through. style.scss still carries the `&.pink` /
- * `&.blue` / `&.orange` modifiers, so styles can be added later without touching
- * this file.
+ * other blocks migrated out of the theme, this one registers no Pink/Blue block
+ * `styles` -- only Default and Custom, which leaves the green alone and just
+ * recolours the title's underline (see HeadingLineColor). The `green` classes
+ * below stay hardcoded as the theme template had them, and no `className` is
+ * threaded through. style.scss still carries the `&.pink` / `&.blue` /
+ * `&.orange` modifiers, so styles can be added later without touching this
+ * file.
  *
  * For the same reason the field values below are echoed unescaped, as the theme
  * template did. Two things break if they are run through esc_html():
@@ -64,7 +66,7 @@ $block_attrs = wp_kses_data(
 
 <div <?php echo $block_attrs; ?> >
     <div class="container-narrow">
-        <div class="bordered-title green"><?php echo $title; ?></div>
+        <div class="bordered-title green"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo $title; ?></div>
         <div class="agenda-section-wrapper">
             <ul>
                 <?php

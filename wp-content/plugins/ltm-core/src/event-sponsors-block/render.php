@@ -72,7 +72,7 @@ $block_attrs = wp_kses_data(
 
 <div <?php echo $block_attrs; ?>>
     <div class="container-narrow">
-        <div class="bordered-title"><?php echo esc_html( $title ); ?></div>
+        <div class="bordered-title"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
         <div class="event-sponsors-section-wrapper">
 
             <?php

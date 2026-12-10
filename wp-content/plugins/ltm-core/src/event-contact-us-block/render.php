@@ -59,7 +59,7 @@ $block_attrs = wp_kses_data(
     <div class="container-narrow">
         <?php if ( $title ) : ?>
             <div class="contact-us-section-wrapper">
-                <div class="bordered-title green"><?php echo esc_html( $title ); ?></div>
+                <div class="bordered-title green"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
             </div>
         <?php endif; ?>
         <div class="contact-us-cards-wrapper">

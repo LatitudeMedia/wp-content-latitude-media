@@ -102,7 +102,7 @@ $blockAttrs = wp_kses_data(
 
 <div <?php echo $blockAttrs; ?>>
   <div class="container-narrow">
-    <div class="bordered-title green"><?php echo esc_html( $title ); ?></div>
+    <div class="bordered-title green"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
 
     <?php if ( count( $processed_days ) > 1 ) : ?>
       <div class="event-agenda-v2-day-buttons" role="tablist" aria-label="<?php echo esc_attr( $title ); ?>">

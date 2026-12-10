@@ -24,8 +24,17 @@
     {
       "name": "blue-theme",
       "label": "Blue"
+    },
+    {
+      "name": "custom",
+      "label": "Custom"
     }
   ],
+  "attributes": {
+    "headingLineColor": {
+      "type": "string"
+    }
+  },
   "supports": {
     "anchor": true,
     "spacing": {

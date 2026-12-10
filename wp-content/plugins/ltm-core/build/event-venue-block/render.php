@@ -56,7 +56,7 @@ $post_id = get_the_ID();
 <div <?php echo $block_attrs; ?>>
     <div class="container-narrow">
         <div class="venue-section-wrapper">
-            <div class="bordered-title"><?php esc_html_e( 'Venue', 'ltm' ); ?></div>
+            <div class="bordered-title"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php esc_html_e( 'Venue', 'ltm' ); ?></div>
             <div class="additional-info">
                 <?php
                 // The WYSIWYG fields and the embed code (a map <iframe>) are echoed

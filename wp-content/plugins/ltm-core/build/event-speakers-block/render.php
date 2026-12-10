@@ -94,7 +94,7 @@ $linkedin_icon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xm
 <div <?php echo $block_attrs; ?>>
     <div class="container-narrow">
         <div class="our-team-section-wrapper">
-            <div class="bordered-title green"><?php echo esc_html( $title ); ?></div>
+            <div class="bordered-title green"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
             <ul class="team">
                 <?php
                 while ( $speakers_posts->have_posts() ) :

@@ -11,8 +11,9 @@
  */
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
-import { InspectorControls, PanelColorSettings } from '@wordpress/block-editor';
+import { InspectorControls } from '@wordpress/block-editor';
 import { __ } from '@wordpress/i18n';
+import { BufferedPanelColorSettings } from '../shared/buffered-panel-color-settings';
 
 const BLOCK_NAME = 'acf/event-navigation-menu-block';
 
@@ -31,7 +32,7 @@ const withCustomButtonColors = createHigherOrderComponent(
 			<>
 				<BlockEdit { ...props } />
 				<InspectorControls group="styles">
-					<PanelColorSettings
+					<BufferedPanelColorSettings
 						title={ __( 'Button colors', 'ltm' ) }
 						colorSettings={ [
 							{
@@ -48,7 +49,7 @@ const withCustomButtonColors = createHigherOrderComponent(
 							},
 						] }
 					/>
-					<PanelColorSettings
+					<BufferedPanelColorSettings
 						title={ __( 'Link hover colors', 'ltm' ) }
 						colorSettings={ [
 							{

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array(), 'version' => '04aa85dec6a06e2d08e5');
+<?php return array('dependencies' => array('react-jsx-runtime', 'wp-block-editor', 'wp-compose', 'wp-element', 'wp-hooks', 'wp-i18n'), 'version' => '222a1a776744271aaf7f');

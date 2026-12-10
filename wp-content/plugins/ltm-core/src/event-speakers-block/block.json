@@ -12,8 +12,14 @@
 	"styles": [
 		{ "name": "default", "label": "Default (Green)", "isDefault": true },
 		{ "name": "pink-theme", "label": "Pink" },
-		{ "name": "blue-theme", "label": "Blue" }
+		{ "name": "blue-theme", "label": "Blue" },
+		{ "name": "custom", "label": "Custom" }
 	],
+	"attributes": {
+		"headingLineColor": {
+			"type": "string"
+		}
+	},
 	"supports": {
 		"anchor": true,
 		"spacing": {
@@ -48,5 +54,7 @@
 		"renderTemplate": "render.php",
 		"postTypes": [ "events" ]
 	},
-	"textdomain": "ltm"
+	"textdomain": "ltm",
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
 }

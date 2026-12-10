@@ -12,6 +12,9 @@
   ],
   "example": {},
   "attributes": {
+    "headingLineColor": {
+      "type": "string"
+    },
     "showForm": {
       "type": "boolean"
     }
@@ -29,6 +32,10 @@
     {
       "name": "blue-theme",
       "label": "Blue"
+    },
+    {
+      "name": "custom",
+      "label": "Custom"
     }
   ],
   "supports": {

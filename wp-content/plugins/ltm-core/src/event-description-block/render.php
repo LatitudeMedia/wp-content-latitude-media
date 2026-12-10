@@ -63,14 +63,15 @@ $blockAttrs = wp_kses_data(
 // only gates the inserter; existing children of other types still load.
 $inner = sprintf(
 	'<div class="event-text-section-wrapper">
-		<div class="bordered-title green">%1$s</div>
+		<div class="bordered-title green"%4$s>%1$s</div>
 		<article>
 			<InnerBlocks template="%2$s" allowedBlocks="%3$s" />
 		</article>
 	</div>',
 	esc_html( $title ),
 	esc_attr( wp_json_encode( [ [ 'core/paragraph' ] ] ) ),
-	esc_attr( wp_json_encode( [ 'acf/event-gray-icon-block', 'core/paragraph', 'core/heading', 'core/list', 'core/quote', 'core/columns' ] ) )
+	esc_attr( wp_json_encode( [ 'acf/event-gray-icon-block', 'core/paragraph', 'core/heading', 'core/list', 'core/quote', 'core/columns' ] ) ),
+	\LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block )
 );
 ?>
 

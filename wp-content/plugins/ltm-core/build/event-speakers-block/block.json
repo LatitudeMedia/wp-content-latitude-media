@@ -24,8 +24,17 @@
     {
       "name": "blue-theme",
       "label": "Blue"
+    },
+    {
+      "name": "custom",
+      "label": "Custom"
     }
   ],
+  "attributes": {
+    "headingLineColor": {
+      "type": "string"
+    }
+  },
   "supports": {
     "anchor": true,
     "spacing": {
@@ -62,5 +71,7 @@
       "events"
     ]
   },
-  "textdomain": "ltm"
+  "textdomain": "ltm",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
 }

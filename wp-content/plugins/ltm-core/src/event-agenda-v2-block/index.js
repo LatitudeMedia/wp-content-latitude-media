@@ -9,3 +9,6 @@
 import './style.scss';
 import './editor.scss';
 import './editor.js';
+import { addHeadingLineColorControl } from '../shared/heading-line-color';
+
+addHeadingLineColorControl( 'acf/event-agenda-v2-block' );

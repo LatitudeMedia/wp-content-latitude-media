@@ -1,0 +1,18 @@
+// Applies the custom heading line colour emitted by
+// LTMCore\Blocks\Shared\HeadingLineColor::attributes() -- see there for why
+// it is a custom property rather than an inline style.
+//
+// The theme's Pink/Blue border rules are `!important` too, and many saved
+// blocks still carry the pre-block-style `pink-theme` / `blue-theme` classes
+// next to `is-style-custom`, so those rules can still match under the Custom
+// style. The most specific of them is three classes deep
+// (`.our-team-section.pink-theme .bordered-title`), so this selector is four
+// -- the `content-block` wrapper every consuming block renders, and a doubled
+// class -- to win regardless of stylesheet order.
+//
+// Pulled into each consuming block's style.scss with `@use` rather than
+// imported from shared/heading-line-color.js: webpack would emit a module
+// shared by several blocks into just one of their style-index.css files.
+.content-block .bordered-title.bordered-title[data-heading-line-color] {
+	border-bottom-color: var(--ltm-heading-line-color) !important;
+}

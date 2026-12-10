@@ -13,3 +13,6 @@
  */
 import './style.scss';
 import './editor.js';
+import { addHeadingLineColorControl } from '../shared/heading-line-color';
+
+addHeadingLineColorControl( 'acf/event-description-block' );
