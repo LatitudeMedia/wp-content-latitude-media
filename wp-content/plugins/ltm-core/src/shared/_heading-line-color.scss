@@ -11,7 +11,7 @@
 // class -- to win regardless of stylesheet order.
 //
 // Pulled into each consuming block's style.scss with `@use` rather than
-// imported from shared/heading-line-color.js: webpack would emit a module
+// imported from shared/custom-colors.js: webpack would emit a module
 // shared by several blocks into just one of their style-index.css files.
 .content-block .bordered-title.bordered-title[data-heading-line-color] {
 	border-bottom-color: var(--ltm-heading-line-color) !important;

@@ -1,0 +1,27 @@
+// The Custom style's "Block elements color", as custom properties set on the
+// block wrapper by LTMCore\Blocks\Shared\BlockElementsColor::style().
+//
+// Each consuming block's style.scss has a
+// `.<root>.has-block-elements-color.content-block { … }` section mirroring its
+// Blue style rule for rule, with $color for $primary-blue and $tint for
+// $primary_blue_shadow. The repeated wrapper class is deliberate: saved blocks
+// can still carry the old `pink-theme` / `blue-theme` classes, whose rules are
+// `!important`, so each Custom rule needs one class more than its Pink/Blue
+// counterpart to win regardless of stylesheet order.
+$color: var(--ltm-block-color);
+$tint: var(--ltm-block-color-tint);
+
+// The heading line takes the "Heading line color" override when one is set --
+// HeadingLineColor::attributes() puts --ltm-heading-line-color on the
+// .bordered-title itself -- and the block colour otherwise.
+@mixin heading-line {
+	.bordered-title {
+		border-bottom: 5px solid var(--ltm-heading-line-color, #{$color}) !important;
+	}
+}
+
+@mixin shadow( $value ) {
+	-webkit-box-shadow: $value !important;
+	-moz-box-shadow: $value !important;
+	box-shadow: $value !important;
+}

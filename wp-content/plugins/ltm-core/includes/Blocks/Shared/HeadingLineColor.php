@@ -6,7 +6,7 @@ namespace LTMCore\Blocks\Shared;
  *
  * The colour is the block's `headingLineColor` attribute, declared in each
  * consuming block's block.json and set from the Styles tab by
- * src/shared/heading-line-color.js. Same attribute-driven approach as the
+ * src/shared/custom-colors.js. Same attribute-driven approach as the
  * custom colours in event-navigation-menu-block.
  *
  * @package LTMCore

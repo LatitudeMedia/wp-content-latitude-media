@@ -14,6 +14,13 @@
  * immediately, and anything still pending is written on unmount (popover
  * closed, block deselected, style switched), so no pick is lost. A value
  * changed from outside (undo/redo) replaces the local one.
+ *
+ * Settings are also `clearable` unless they say otherwise. On WP 7.2 the
+ * color dropdown no longer has a "Clear" button (ColorGradientSettingsDropdown
+ * forces it off); the only visible way back to "no color" is the reset icon
+ * beside the swatch, which PanelColorSettings shows only for settings passing
+ * `clearable: true`. Without it a picked color could only be removed through
+ * the panel's "⋮" menu.
  */
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { PanelColorSettings } from '@wordpress/block-editor';
@@ -81,6 +88,7 @@ export function BufferedPanelColorSettings( { colorSettings, ...props } ) {
 		<PanelColorSettings
 			{ ...props }
 			colorSettings={ colorSettings.map( ( setting, index ) => ( {
+				clearable: true,
 				...setting,
 				value: local[ index ],
 				onChange: ( value ) => handleChange( index, value ),

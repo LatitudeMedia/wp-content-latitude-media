@@ -1,3 +1,46 @@
 // The rest of this block's styling still comes from the theme (ourTeamSection
-// in base/_global.scss); this file only exists for the heading line colour.
+// in base/_global.scss); this file only holds the Custom style's colours.
 @use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
+@use "../../../../themes/latitudemedia/src/assets/scss/core/core_loader" as *;
+
+// Mirrors the Blue style in the theme's base/_global.scss (.our-team-section).
+.our-team-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	.team {
+		.content-folder {
+			.name {
+				&:hover {
+					color: custom.$color !important;
+				}
+			}
+		}
+		.image-folder {
+			@include custom.shadow( -10px 10px 0 0 custom.$tint );
+		}
+		.modal-content {
+			.modal-folder {
+				.cross {
+					&:before,
+					&:after {
+						background-color: custom.$color !important;
+					}
+				}
+				.description {
+					a {
+						color: custom.$color !important;
+					}
+				}
+				.strict-button {
+					background-color: custom.$color !important;
+					border-color: custom.$color !important;
+					&:hover {
+						background-color: $white !important;
+						border-color: custom.$color !important;
+						color: custom.$color !important;
+					}
+				}
+			}
+		}
+	}
+}

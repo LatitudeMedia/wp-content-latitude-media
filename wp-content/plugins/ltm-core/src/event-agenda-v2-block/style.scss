@@ -1,4 +1,5 @@
 @use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
 @import "../../../../themes/latitudemedia/src/assets/scss/core/core_loader";
 
 .has-alert-banner .event-agenda-v2-section {
@@ -297,4 +298,45 @@
       }
     }
   }
+}
+
+// Custom style -- mirrors the Blue style above.
+.event-agenda-v2-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	.cta-button {
+		@include custom.shadow( -10px 10px 0 0 custom.$tint );
+		border: 1px solid custom.$color !important;
+		color: custom.$color !important;
+		&:hover {
+			background-color: custom.$color !important;
+			color: $white !important;
+		}
+	}
+	.event-agenda-v2-day-buttons {
+		.event-agenda-v2-day-button {
+			border-color: custom.$color !important;
+			color: custom.$color !important;
+			&.active {
+				background-color: custom.$color !important;
+				border-color: custom.$color !important;
+				color: $white !important;
+			}
+		}
+	}
+	.event-agenda-v2-agenda-items {
+		.event-agenda-v2-item {
+			border-top: 2px solid custom.$color !important;
+			&:first-child {
+				border-top: none !important;
+			}
+			&.same_time_as_previous_agenda_item {
+				.event-agenda-v2-item-content {
+					border-top: 1px solid custom.$color !important;
+				}
+			}
+		}
+		.event-agenda-v2-item-time {
+			color: custom.$color !important;
+		}
+	}
 }

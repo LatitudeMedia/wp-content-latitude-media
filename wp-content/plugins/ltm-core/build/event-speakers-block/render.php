@@ -65,6 +65,7 @@ $block_classes = array_filter(
 	[
 		'content-block',
 		'our-team-section',
+		\LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ),
 		$block['className'] ?? '',
 	]
 );
@@ -73,6 +74,7 @@ $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
 			'class' => implode( ' ', $block_classes ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			'id'    => $block['anchor'] ?: '',
 		]
 	)

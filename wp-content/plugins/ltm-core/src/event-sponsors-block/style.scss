@@ -1,4 +1,5 @@
 @use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
 @use "../../../../themes/latitudemedia/src/assets/scss/core/core_loader" as *;
 
 // The size-variant grid stays in the theme's eventSponsorsSection mixin; this
@@ -91,4 +92,35 @@
       }
     }
   }
+}
+
+// Custom style -- mirrors the Blue style above.
+.event-sponsors-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	.modal-content {
+		.modal-folder {
+			.bio {
+				img {
+					border: 1px solid custom.$color !important;
+				}
+			}
+			.description {
+				a {
+					color: custom.$color !important;
+					display: inline-block;
+				}
+			}
+			.control-buttons {
+				.strict-button {
+					background-color: custom.$color !important;
+					border-color: custom.$color !important;
+					&:hover {
+						background-color: $white !important;
+						border-color: custom.$color !important;
+						color: custom.$color !important;
+					}
+				}
+			}
+		}
+	}
 }

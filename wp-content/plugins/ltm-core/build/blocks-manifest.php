@@ -80,6 +80,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			)
@@ -143,6 +146,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			),
@@ -211,6 +217,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			)
@@ -255,6 +264,9 @@ return array(
 			
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			),
@@ -529,6 +541,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			)
@@ -608,6 +623,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			)
@@ -671,6 +689,9 @@ return array(
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
 			'headingLineColor' => array(
 				'type' => 'string'
 			)

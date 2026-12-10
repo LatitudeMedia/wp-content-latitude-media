@@ -16,6 +16,9 @@
 		{ "name": "custom", "label": "Custom" }
 	],
 	"attributes": {
+		"blockElementsColor": {
+			"type": "string"
+		},
 		"headingLineColor": {
 			"type": "string"
 		},

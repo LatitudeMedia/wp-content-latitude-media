@@ -31,6 +31,9 @@
     }
   ],
   "attributes": {
+    "blockElementsColor": {
+      "type": "string"
+    },
     "headingLineColor": {
       "type": "string"
     }

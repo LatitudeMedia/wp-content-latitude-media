@@ -55,7 +55,8 @@ if ( empty( $schedule ) ) {
 $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
-			'class' => 'content-block agenda-section green',
+			'class' => trim( 'content-block agenda-section green ' . \LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ) ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			// `??` rather than `?:`: blocks with no anchor set have no `anchor` key
 			// at all, which `?:` warns on. Same as event-contact-us-block.
 			'id'    => $block['anchor'] ?? '',

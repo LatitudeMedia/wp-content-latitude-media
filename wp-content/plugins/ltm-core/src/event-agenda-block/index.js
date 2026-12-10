@@ -5,6 +5,6 @@
  * webpack's block.json scan only compiles styles reachable from a script entry.
  */
 import './style.scss';
-import { addHeadingLineColorControl } from '../shared/heading-line-color';
+import { addCustomColorControls } from '../shared/custom-colors';
 
-addHeadingLineColorControl( 'acf/event-agenda-block' );
+addCustomColorControls( 'acf/event-agenda-block' );

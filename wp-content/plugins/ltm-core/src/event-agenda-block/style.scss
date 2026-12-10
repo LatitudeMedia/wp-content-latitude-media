@@ -1,4 +1,5 @@
 @use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
 @use "../../../../themes/latitudemedia/src/assets/scss/core/core_loader" as *;
 
 // The rules below were the theme's `@mixin agendaSection` in
@@ -191,4 +192,21 @@
       }
     }
   }
+}
+
+// Custom style -- mirrors the `&.blue` modifier above.
+.agenda-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	.agenda-section-wrapper {
+		ul {
+			li {
+				border-color: custom.$tint;
+				.speakers {
+					li {
+						background-color: custom.$tint;
+					}
+				}
+			}
+		}
+	}
 }

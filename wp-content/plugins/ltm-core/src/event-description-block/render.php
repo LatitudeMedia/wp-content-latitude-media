@@ -45,6 +45,7 @@ $block_classes = array_filter(
 		'content-block',
 		'event-description-block',
 		$shows_form ? 'right-sidebar-layout' : 'event-text-section',
+		\LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ),
 		$block['className'] 
 	]
 );
@@ -52,6 +53,7 @@ $blockAttrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
 			'class' => implode( ' ', $block_classes ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			'id'    => $block['anchor'] ?? '',
 		]
 	)

@@ -10,6 +10,9 @@
 	"keywords": [ "Event description block" ],
 	"example": {},
 	"attributes": {
+		"blockElementsColor": {
+			"type": "string"
+		},
 		"headingLineColor": {
 			"type": "string"
 		},

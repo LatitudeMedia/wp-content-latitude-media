@@ -5,6 +5,6 @@
  * to the Styles tab and bundles style.scss, which applies that color.
  */
 import './style.scss';
-import { addHeadingLineColorControl } from '../shared/heading-line-color';
+import { addCustomColorControls } from '../shared/custom-colors';
 
-addHeadingLineColorControl( 'acf/event-speakers-block' );
+addCustomColorControls( 'acf/event-speakers-block' );
