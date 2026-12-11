@@ -1,7 +1,7 @@
 <?php
 /**
- * Per-block tests for the Custom block style's two colours on the seven
- * heading event blocks:
+ * Per-block tests for the Custom block style's two colours on the heading
+ * event blocks (all but event-agenda-block, which doesn't need them):
  *
  *  - "Heading line color" (`headingLineColor`) recolours the line under the
  *    block's `.bordered-title`, and wins over the block elements colour.
@@ -29,12 +29,8 @@
  *
  * The render tests run in separate processes. ACF's block-meta state does
  * not reset between ACF block renders in one PHPUnit process (see
- * EventPreviewBlockRenderTest), and a fresh process sidesteps that.
- *
- * Two Custom rules are deliberately not listed because nothing renders an
- * element for them. event-agenda-v2's and event-description's `.cta-button`
- * rules mirror the Blue style, but neither render.php outputs a .cta-button,
- * and no published description block's inner content contains one.
+ * EventPreviewBlockRenderTest), and a fresh process sidesteps that. They
+ * also fail on any PHP warning a render raises.
  *
  * @package LTMCore
  */
@@ -72,41 +68,42 @@ class CustomColorsTest extends WP_UnitTestCase {
 		$tint  = 'var(--ltm-block-color-tint)';
 
 		return [
-			'event-agenda-block'      => [
-				'root'     => '.agenda-section.has-block-elements-color.content-block',
-				'elements' => [
-					'schedule row border' => [
-						'selector'     => '.agenda-section-wrapper ul li',
-						'declarations' => [ "border-color:{$tint}" ],
-					],
-					'speaker chip'        => [
-						'selector'     => '.agenda-section-wrapper ul li .speakers li',
-						'declarations' => [ "background-color:{$tint}" ],
-					],
-				],
-			],
 			'event-agenda-v2-block'   => [
 				'root'     => '.event-agenda-v2-section.has-block-elements-color.content-block',
 				'elements' => [
-					'day button'        => [
+					'day button'                   => [
 						'selector'     => '.event-agenda-v2-day-buttons .event-agenda-v2-day-button',
 						'declarations' => [ "border-color:{$color}!important", "color:{$color}!important" ],
 					],
-					'active day button' => [
+					'active day button'            => [
 						'selector'     => '.event-agenda-v2-day-buttons .event-agenda-v2-day-button.active',
 						'declarations' => [ "background-color:{$color}!important", "border-color:{$color}!important" ],
 					],
-					'item divider'      => [
+					'item divider'                 => [
 						'selector'     => '.event-agenda-v2-agenda-items .event-agenda-v2-item',
 						'declarations' => [ "border-top:2px solid {$color}!important" ],
 					],
-					'same-time divider' => [
+					'same-time divider'            => [
 						'selector'     => '.event-agenda-v2-agenda-items .event-agenda-v2-item.same_time_as_previous_agenda_item .event-agenda-v2-item-content',
 						'declarations' => [ "border-top:1px solid {$color}!important" ],
 					],
-					'item time'         => [
+					'item time'                    => [
 						'selector'     => '.event-agenda-v2-agenda-items .event-agenda-v2-item-time',
 						'declarations' => [ "color:{$color}!important" ],
+					],
+					// Authors write these into agenda item descriptions (e.g. Flex
+					// Summit 2026's "RSVP" link), so the button is fixture content.
+					'description CTA button'       => [
+						'selector'     => '.cta-button',
+						'declarations' => [
+							"border:1px solid {$color}!important",
+							"color:{$color}!important",
+							"box-shadow:-10px 10px 0 0 {$tint}!important",
+						],
+					],
+					'description CTA button hover' => [
+						'selector'     => '.cta-button:hover',
+						'declarations' => [ "background-color:{$color}!important" ],
 					],
 				],
 			],
@@ -380,10 +377,6 @@ class CustomColorsTest extends WP_UnitTestCase {
 			'className'          => 'is-style-custom',
 			'blockElementsColor' => self::BLOCK_COLOR,
 			'headingLineColor'   => self::LINE_COLOR,
-			// event-agenda-v2's and event-speakers' render.php read
-			// `$block['anchor'] ?:`, which warns (failing the test) when a block
-			// has no anchor key. The other blocks use `??`.
-			'anchor'             => '',
 		];
 
 		global $post;
@@ -414,22 +407,6 @@ class CustomColorsTest extends WP_UnitTestCase {
 		$link = '<p>See <a href="https://example.com/">the details</a>.</p>';
 
 		switch ( $slug ) {
-			case 'event-agenda-block':
-				$speaker = $this->speaker();
-				return [
-					self::acf_data(
-						[
-							'title'                => [ 'field_6745d5914809b', 'Agenda' ],
-							'schedule'             => [ 'field_6745d9e1987af', 1 ],
-							'schedule_0_time'      => [ 'field_6745de12af52d', '9:00 AM' ],
-							'schedule_0_title'     => [ 'field_6745de0caf52c', 'Keynote' ],
-							'schedule_0_speakers'  => [ 'field_6745ded1af1a3', [ $speaker ] ],
-							'display'              => [ 'field_6744a1d23baa5', '1' ],
-						]
-					),
-					'',
-				];
-
 			case 'event-agenda-v2-block':
 				$item = static function ( $day, $index, $time, $same_time ) {
 					$prefix = "days_{$day}_agenda_items_{$index}_";
@@ -439,17 +416,20 @@ class CustomColorsTest extends WP_UnitTestCase {
 						"{$prefix}same_time_as_previous_item" => [ 'field_6942c8f1a3b01', $same_time ? '1' : '0' ],
 					];
 				};
-				// Two days so the day buttons render; a same-time item for its divider.
+				// Two days so the day buttons render; a same-time item for its
+				// divider; a description button like Flex Summit 2026's, legacy
+				// `blue` class included.
 				return [
 					self::acf_data(
 						[
-							'title'                => [ 'field_6940b8dea1eb0', 'Agenda' ],
-							'days'                 => [ 'field_6940b928a1eb1', 2 ],
-							'days_0_day_title'     => [ 'field_6940b947a1eb2', 'Day one' ],
-							'days_0_agenda_items'  => [ 'field_6940ba294ae51', 2 ],
-							'days_1_day_title'     => [ 'field_6940b947a1eb2', 'Day two' ],
-							'days_1_agenda_items'  => [ 'field_6940ba294ae51', 1 ],
-							'display'              => [ 'field_6940bdb6e0eac', '1' ],
+							'title'                             => [ 'field_6940b8dea1eb0', 'Agenda' ],
+							'days'                              => [ 'field_6940b928a1eb1', 2 ],
+							'days_0_day_title'                  => [ 'field_6940b947a1eb2', 'Day one' ],
+							'days_0_agenda_items'               => [ 'field_6940ba294ae51', 2 ],
+							'days_0_agenda_items_0_description' => [ 'field_6940ba754ae53', 'Join us. <a href="https://example.com/rsvp" class="cta-button blue" target="_blank">RSVP</a>' ],
+							'days_1_day_title'                  => [ 'field_6940b947a1eb2', 'Day two' ],
+							'days_1_agenda_items'               => [ 'field_6940ba294ae51', 1 ],
+							'display'                           => [ 'field_6940bdb6e0eac', '1' ],
 						]
 						+ $item( 0, 0, '09:00:00', false )
 						+ $item( 0, 1, '', true )
@@ -492,11 +472,19 @@ class CustomColorsTest extends WP_UnitTestCase {
 				];
 
 			case 'event-speakers-block':
+				// The post content is the speaker modal's bio.
+				$speaker = self::factory()->post->create(
+					[
+						'post_type'    => 'speakers',
+						'post_title'   => 'Ada Lovelace',
+						'post_content' => $link,
+					]
+				);
 				return [
 					self::acf_data(
 						[
 							'title'    => [ 'field_674597fdb07ad', 'Speakers' ],
-							'speakers' => [ 'field_67459804b07ae', [ $this->speaker( $link ) ] ],
+							'speakers' => [ 'field_67459804b07ae', [ $speaker ] ],
 							'display'  => [ 'field_67449c4ecdcda', '1' ],
 						]
 					),
@@ -545,20 +533,6 @@ class CustomColorsTest extends WP_UnitTestCase {
 		}
 
 		$this->fail( "No fixture for {$slug}." );
-	}
-
-	/**
-	 * @param string $content Post content (the speaker modal's bio).
-	 * @return int Speaker post ID.
-	 */
-	private function speaker( $content = '' ) {
-		return self::factory()->post->create(
-			[
-				'post_type'    => 'speakers',
-				'post_title'   => 'Ada Lovelace',
-				'post_content' => $content,
-			]
-		);
 	}
 
 	/**

@@ -75,7 +75,7 @@ $block_attrs = wp_kses_data(
 		[
 			'class' => implode( ' ', $block_classes ),
 			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
-			'id'    => $block['anchor'] ?: '',
+			'id'    => $block['anchor'] ?? '',
 		]
 	)
 );

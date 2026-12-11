@@ -14,6 +14,10 @@ const LINE_RGB = 'rgb(142, 68, 173)';
 // The Default style's colour; what each element shows without Custom.
 const GREEN = 'rgb(0, 180, 141)';
 
+// Except the agenda description button, which shows its own legacy `blue`
+// class colour without Custom.
+const LEGACY_BLUE = 'rgb(0, 149, 218)';
+
 /**
  * @param {Object} fields Field name => [ field key, value ].
  * @return {Object} ACF's flattened block data (`name` plus `_name` => key).
@@ -44,13 +48,19 @@ const agendaItem = ( day, index, time, sameTime ) => {
 const BLOCKS = {
 	'acf/event-agenda-v2-block': {
 		// Two days, so the day buttons render; two items on day one, so the
-		// second carries the divider (the first-child has none).
+		// second carries the divider (the first-child has none). The first
+		// item's description has a button like Flex Summit 2026's "RSVP",
+		// legacy `blue` class included.
 		data: acfData( {
 			title: [ 'field_6940b8dea1eb0', 'Agenda' ],
 			days: [ 'field_6940b928a1eb1', 2 ],
 			days_0_day_title: [ 'field_6940b947a1eb2', 'Day one' ],
 			days_0_agenda_items: [ 'field_6940ba294ae51', 2 ],
 			...agendaItem( 0, 0, '09:00:00', false ),
+			days_0_agenda_items_0_description: [
+				'field_6940ba754ae53',
+				'Join us. <a href="https://example.com/rsvp" class="cta-button blue" target="_blank">RSVP</a>',
+			],
 			...agendaItem( 0, 1, '10:00:00', false ),
 			days_1_day_title: [ 'field_6940b947a1eb2', 'Day two' ],
 			days_1_agenda_items: [ 'field_6940ba294ae51', 1 ],
@@ -113,10 +123,11 @@ const blockMarkup = ( name, attrs = {} ) => {
  * `hover` for a rule that applies on hover only. `stays` are properties
  * Custom leaves alone, checked so a test can't pass by recolouring everything.
  *
- * @param {string} color The expected block elements colour.
+ * @param {string} color                 The expected block elements colour.
+ * @param {string} [descriptionCtaColor] The agenda description button's, if not `color`.
  * @return {Object} Block name => element checks.
  */
-const linksAndButtons = ( color ) => ( {
+const linksAndButtons = ( color, descriptionCtaColor = color ) => ( {
 	'acf/event-agenda-v2-block': {
 		'inactive day button': {
 			selector: '.event-agenda-v2-day-button:not(.active)',
@@ -138,6 +149,19 @@ const linksAndButtons = ( color ) => ( {
 			selector:
 				'.event-agenda-v2-day:visible .event-agenda-v2-item:nth-child(2)',
 			css: { 'border-top-color': color },
+		},
+		'description CTA button': {
+			selector: '.event-agenda-v2-item-description .cta-button',
+			css: {
+				color: descriptionCtaColor,
+				'border-top-color': descriptionCtaColor,
+			},
+		},
+		'description CTA button on hover': {
+			selector: '.event-agenda-v2-item-description .cta-button',
+			hover: true,
+			css: { 'background-color': descriptionCtaColor },
+			stays: { color: 'rgb(255, 255, 255)' },
 		},
 	},
 	'acf/event-contact-us-block': {
@@ -164,6 +188,7 @@ module.exports = {
 	LINE_HEX,
 	LINE_RGB,
 	GREEN,
+	LEGACY_BLUE,
 	BLOCKS,
 	blockMarkup,
 	linksAndButtons,

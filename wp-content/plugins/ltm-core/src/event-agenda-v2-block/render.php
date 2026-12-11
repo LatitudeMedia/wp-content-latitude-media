@@ -71,7 +71,7 @@ foreach ( $days as $day_index => $day ) {
 	$processed_days[] = $processed_day;
 }
 
-$block_id     = $block['anchor'] ?: 'agenda-' . uniqid();
+$block_id     = ( $block['anchor'] ?? '' ) ?: 'agenda-' . uniqid();
 // className is passed through explicitly because ACF's AJAX preview re-render
 // (acf/ajax/fetch-block) calls this template with no WP_Block, so
 // WP_Block_Supports::$block_to_render is unset and

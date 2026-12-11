@@ -27,6 +27,7 @@ const {
 	LINE_HEX,
 	LINE_RGB,
 	GREEN,
+	LEGACY_BLUE,
 	BLOCKS,
 	blockMarkup,
 	linksAndButtons,
@@ -135,7 +136,10 @@ for ( const name of Object.keys( BLOCKS ) ) {
 				'border-bottom-color',
 				LINE_RGB
 			);
-			await expectElements( block, linksAndButtons( GREEN )[ name ] );
+			await expectElements(
+				block,
+				linksAndButtons( GREEN, LEGACY_BLUE )[ name ]
+			);
 		} );
 
 		test( 'both colors are ignored outside the Custom style', async ( {
@@ -153,7 +157,10 @@ for ( const name of Object.keys( BLOCKS ) ) {
 				'border-bottom-color',
 				GREEN
 			);
-			await expectElements( block, linksAndButtons( GREEN )[ name ] );
+			await expectElements(
+				block,
+				linksAndButtons( GREEN, LEGACY_BLUE )[ name ]
+			);
 		} );
 	} );
 }
