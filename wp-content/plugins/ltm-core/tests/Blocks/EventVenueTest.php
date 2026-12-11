@@ -69,6 +69,7 @@ class EventVenueTest extends WP_UnitTestCase {
 				[ 'default', true ],
 				[ 'pink-theme', false ],
 				[ 'blue-theme', false ],
+				[ 'custom', false ],
 			],
 			array_map(
 				static fn( $style ) => [ $style['name'], ! empty( $style['isDefault'] ) ],
