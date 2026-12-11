@@ -131,9 +131,25 @@ class CustomColorsTest extends WP_UnitTestCase {
 			'event-description-block' => [
 				'root'     => '.event-description-block.has-block-elements-color.content-block',
 				'elements' => [
-					'content link' => [
+					'content link'             => [
 						'selector'     => 'article p a',
 						'declarations' => [ "color:{$color}" ],
+						'inner'        => true,
+					],
+					// A styled-button block in the inner content renders as
+					// a.cta-button (eight published events have one).
+					'content CTA button'       => [
+						'selector'     => '.cta-button',
+						'declarations' => [
+							"border:1px solid {$color}!important",
+							"color:{$color}!important",
+							"box-shadow:-10px 10px 0 0 {$tint}!important",
+						],
+						'inner'        => true,
+					],
+					'content CTA button hover' => [
+						'selector'     => '.cta-button:hover',
+						'declarations' => [ "background-color:{$color}!important" ],
 						'inner'        => true,
 					],
 				],
@@ -468,7 +484,27 @@ class CustomColorsTest extends WP_UnitTestCase {
 							'display' => [ 'field_674481518f9b5', '1' ],
 						]
 					),
-					"<!-- wp:paragraph -->\n{$link}\n<!-- /wp:paragraph -->",
+					"<!-- wp:paragraph -->\n{$link}\n<!-- /wp:paragraph -->\n"
+					. get_comment_delimited_block_content(
+						'acf/styled-button-block',
+						[
+							'name' => 'acf/styled-button-block',
+							'data' => self::acf_data(
+								[
+									'button' => [
+										'field_673b3369c9f60',
+										[
+											'title'  => 'Register',
+											'url'    => 'https://example.com/register',
+											'target' => '',
+										],
+									],
+								]
+							),
+							'mode' => 'preview',
+						],
+						''
+					),
 				];
 
 			case 'event-speakers-block':

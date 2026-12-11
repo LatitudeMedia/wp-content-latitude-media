@@ -75,6 +75,16 @@
 // Custom style -- mirrors the Blue style above.
 .event-description-block.has-block-elements-color.content-block {
 	@include custom.heading-line;
+	.cta-button {
+		background-color: $white !important;
+		color: custom.$color !important;
+		border: 1px solid custom.$color !important;
+		@include custom.shadow( -10px 10px 0 0 custom.$tint );
+		&:hover {
+			background-color: custom.$color !important;
+			color: $white !important;
+		}
+	}
 	article {
 		p {
 			a {
