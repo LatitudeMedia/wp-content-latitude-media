@@ -159,7 +159,8 @@ for ( const name of Object.keys( BLOCKS ) ) {
 			await editor.openDocumentSettingsSidebar();
 			await page.getByRole( 'tab', { name: 'Styles' } ).click();
 			await page
-				.getByRole( 'button', { name: 'Custom', exact: true } )
+				.getByRole( 'radiogroup', { name: 'Styles' } )
+				.getByRole( 'radio', { name: 'Custom', exact: true } )
 				.click();
 
 			// Block elements color: the line and every link and button.
