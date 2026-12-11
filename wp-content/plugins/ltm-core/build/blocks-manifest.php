@@ -68,6 +68,25 @@ return array(
 		'example' => array(
 			
 		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'Default (Green)',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
+			)
+		),
 		'supports' => array(
 			'anchor' => true,
 			'spacing' => array(
@@ -120,9 +139,19 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
 			)
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
+			),
 			'makeSticky' => array(
 				'type' => 'boolean',
 				'default' => false
@@ -181,6 +210,18 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
 			)
 		),
 		'supports' => array(
@@ -223,6 +264,12 @@ return array(
 			
 		),
 		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
+			),
 			'showForm' => array(
 				'type' => 'boolean'
 			)
@@ -240,6 +287,10 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
 			)
 		),
 		'supports' => array(
@@ -483,6 +534,18 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
 			)
 		),
 		'supports' => array(
@@ -521,7 +584,9 @@ return array(
 				'events'
 			)
 		),
-		'textdomain' => 'ltm'
+		'textdomain' => 'ltm',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css'
 	),
 	'event-sponsors-block' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -551,6 +616,18 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
 			)
 		),
 		'supports' => array(
@@ -605,6 +682,18 @@ return array(
 			array(
 				'name' => 'blue-theme',
 				'label' => 'Blue'
+			),
+			array(
+				'name' => 'custom',
+				'label' => 'Custom'
+			)
+		),
+		'attributes' => array(
+			'blockElementsColor' => array(
+				'type' => 'string'
+			),
+			'headingLineColor' => array(
+				'type' => 'string'
 			)
 		),
 		'supports' => array(

@@ -1,3 +1,5 @@
+@use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
 @use "../../../../themes/latitudemedia/src/assets/scss/core/core_loader" as *;
 
 // Moved from the theme's blocks/event-venue-block.scss, with the `venueSection`
@@ -196,4 +198,12 @@
       color: $primary-pink !important;
     }
   }
+}
+
+// Custom style -- mirrors the Blue style above.
+.venue-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	a {
+		color: custom.$color !important;
+	}
 }

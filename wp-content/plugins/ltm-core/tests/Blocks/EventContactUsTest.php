@@ -102,7 +102,7 @@ class EventContactUsTest extends WP_UnitTestCase {
 		$this->assertNotNull( $block, 'acf/event-contact-us-block is not registered.' );
 
 		$this->assertSame(
-			[ 'default', 'pink-theme', 'blue-theme' ],
+			[ 'default', 'pink-theme', 'blue-theme', 'custom' ],
 			array_column( (array) $block->styles, 'name' )
 		);
 	}

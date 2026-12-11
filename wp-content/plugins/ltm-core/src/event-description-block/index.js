@@ -13,3 +13,6 @@
  */
 import './style.scss';
 import './editor.js';
+import { addCustomColorControls } from '../shared/custom-colors';
+
+addCustomColorControls( 'acf/event-description-block' );

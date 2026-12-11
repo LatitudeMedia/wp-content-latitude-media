@@ -9,3 +9,6 @@
 import './style.scss';
 import './editor.scss';
 import './editor.js';
+import { addCustomColorControls } from '../shared/custom-colors';
+
+addCustomColorControls( 'acf/event-agenda-v2-block' );

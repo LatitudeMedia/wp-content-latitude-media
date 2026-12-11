@@ -108,15 +108,19 @@ class EventAgendaTest extends WP_UnitTestCase {
 	 * LTMCore\Blocks\Title::register_blocks(), so this also catches a build that
 	 * was never regenerated after block.json changed.
 	 */
-	public function test_block_registers_without_styles() {
+	public function test_block_registers_only_default_and_custom_styles() {
 		$block = WP_Block_Type_Registry::get_instance()->get_registered( 'acf/event-agenda-block' );
 
 		$this->assertNotNull( $block, 'acf/event-agenda-block is not registered.' );
 
-		// Unlike the other migrated event blocks this one registers no block
+		// Unlike the other migrated event blocks this one registers no Pink/Blue
 		// styles: the four live instances all render the `green` class hardcoded in
-		// render.php, and the pages must keep looking exactly as they do.
-		$this->assertEmpty( (array) $block->styles );
+		// render.php, and the pages must keep looking exactly as they do. Custom
+		// only recolours the title underline (see HeadingLineColor).
+		$this->assertSame(
+			[ 'default', 'custom' ],
+			array_column( (array) $block->styles, 'name' )
+		);
 	}
 
 	/**

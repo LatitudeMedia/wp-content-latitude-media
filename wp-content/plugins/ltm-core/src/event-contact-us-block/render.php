@@ -39,6 +39,7 @@ $block_classes = array_filter(
 	[
 		'content-block',
 		'contact-us-section',
+		\LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ),
 		$block['className'] ?? '',
 	]
 );
@@ -47,6 +48,7 @@ $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
 			'class' => implode( ' ', $block_classes ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			// `??` rather than `?:`: blocks with no anchor set have no `anchor` key
 			// at all, which `?:` warns on. Same as event-description-block.
 			'id'    => $block['anchor'] ?? '',
@@ -59,7 +61,7 @@ $block_attrs = wp_kses_data(
     <div class="container-narrow">
         <?php if ( $title ) : ?>
             <div class="contact-us-section-wrapper">
-                <div class="bordered-title green"><?php echo esc_html( $title ); ?></div>
+                <div class="bordered-title green"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
             </div>
         <?php endif; ?>
         <div class="contact-us-cards-wrapper">

@@ -24,9 +24,19 @@
     {
       "name": "blue-theme",
       "label": "Blue"
+    },
+    {
+      "name": "custom",
+      "label": "Custom"
     }
   ],
   "attributes": {
+    "blockElementsColor": {
+      "type": "string"
+    },
+    "headingLineColor": {
+      "type": "string"
+    },
     "makeSticky": {
       "type": "boolean",
       "default": false

@@ -68,7 +68,7 @@ class EventSpeakersTest extends WP_UnitTestCase {
 		$this->assertSame( 'id', $field['return_format'] );
 	}
 
-	public function test_block_is_registered_without_its_own_scripts_or_styles() {
+	public function test_block_is_registered_without_its_own_front_end_scripts() {
 		$block = WP_Block_Type_Registry::get_instance()->get_registered( 'acf/event-speakers-block' );
 
 		$this->assertNotNull( $block, 'acf/event-speakers-block is not registered.' );
@@ -76,9 +76,15 @@ class EventSpeakersTest extends WP_UnitTestCase {
 		// Modal behaviour stays in the theme's global custom.js (it is shared
 		// with event-sponsors, event-partners, popup-modal and reviews-popup),
 		// and the layout/modal CSS moved into the theme's global base stylesheet.
-		// So this block ships neither -- if that changes, revisit both decisions.
+		// So this block ships no front-end script -- if that changes, revisit.
 		$this->assertEmpty( $block->view_script_handles );
 		$this->assertEmpty( $block->script_handles );
-		$this->assertEmpty( $block->style_handles );
+
+		// Its own stylesheet holds only the Custom style's colours, not the
+		// layout/modal CSS above.
+		$this->assertSame(
+			[ generate_block_asset_handle( 'acf/event-speakers-block', 'style' ) ],
+			$block->style_handles
+		);
 	}
 }

@@ -12,8 +12,17 @@
 	"styles": [
 		{ "name": "default", "label": "Default (Green)", "isDefault": true },
 		{ "name": "pink-theme", "label": "Pink" },
-		{ "name": "blue-theme", "label": "Blue" }
+		{ "name": "blue-theme", "label": "Blue" },
+		{ "name": "custom", "label": "Custom" }
 	],
+	"attributes": {
+		"blockElementsColor": {
+			"type": "string"
+		},
+		"headingLineColor": {
+			"type": "string"
+		}
+	},
 	"supports": {
 		"anchor": true,
 		"spacing": {

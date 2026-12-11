@@ -35,6 +35,7 @@ $block_classes = array_filter(
 		'content-block',
 		'venue-section',
 		'green',
+		\LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ),
 		$block['className'] ?? '',
 	]
 );
@@ -43,6 +44,7 @@ $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
 			'class' => implode( ' ', $block_classes ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			// `??` rather than the theme's `?:`: blocks with no anchor set have no
 			// `anchor` key at all, which `?:` warns on.
 			'id'    => $block['anchor'] ?? '',
@@ -56,7 +58,7 @@ $post_id = get_the_ID();
 <div <?php echo $block_attrs; ?>>
     <div class="container-narrow">
         <div class="venue-section-wrapper">
-            <div class="bordered-title"><?php esc_html_e( 'Venue', 'ltm' ); ?></div>
+            <div class="bordered-title"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php esc_html_e( 'Venue', 'ltm' ); ?></div>
             <div class="additional-info">
                 <?php
                 // The WYSIWYG fields and the embed code (a map <iframe>) are echoed

@@ -54,6 +54,7 @@ $block_classes = array_filter(
 		'content-block',
 		'event-sponsors-section',
 		'green',
+		\LTMCore\Blocks\Shared\BlockElementsColor::class_name( $block ),
 		$block['className'] ?? '',
 	]
 );
@@ -62,6 +63,7 @@ $block_attrs = wp_kses_data(
 	get_block_wrapper_attributes(
 		[
 			'class' => implode( ' ', $block_classes ),
+			'style' => \LTMCore\Blocks\Shared\BlockElementsColor::style( $block ),
 			// `??` rather than `?:`: blocks with no anchor set have no `anchor` key
 			// at all, which `?:` warns on. Same as event-description-block.
 			'id'    => $block['anchor'] ?? '',
@@ -72,7 +74,7 @@ $block_attrs = wp_kses_data(
 
 <div <?php echo $block_attrs; ?>>
     <div class="container-narrow">
-        <div class="bordered-title"><?php echo esc_html( $title ); ?></div>
+        <div class="bordered-title"<?php echo \LTMCore\Blocks\Shared\HeadingLineColor::attributes( $block ); ?>><?php echo esc_html( $title ); ?></div>
         <div class="event-sponsors-section-wrapper">
 
             <?php

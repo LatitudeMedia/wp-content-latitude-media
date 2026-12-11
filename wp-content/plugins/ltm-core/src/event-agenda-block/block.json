@@ -9,6 +9,18 @@
 	"description": "Event agenda block",
 	"keywords": [ "Event agenda block" ],
 	"example": {},
+	"styles": [
+		{ "name": "default", "label": "Default (Green)", "isDefault": true },
+		{ "name": "custom", "label": "Custom" }
+	],
+	"attributes": {
+		"blockElementsColor": {
+			"type": "string"
+		},
+		"headingLineColor": {
+			"type": "string"
+		}
+	},
 	"supports": {
 		"anchor": true,
 		"spacing": {

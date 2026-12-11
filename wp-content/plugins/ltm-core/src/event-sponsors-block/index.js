@@ -5,3 +5,6 @@
  * webpack's block.json scan only compiles styles reachable from a script entry.
  */
 import './style.scss';
+import { addCustomColorControls } from '../shared/custom-colors';
+
+addCustomColorControls( 'acf/event-sponsors-block' );

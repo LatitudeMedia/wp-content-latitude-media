@@ -1,3 +1,5 @@
+@use "../shared/heading-line-color";
+@use "../shared/block-elements-color" as custom;
 @use "../../../../themes/latitudemedia/src/assets/scss/core/core_loader" as *;
 
 // Both the bare `.blue-theme` / `.pink-theme` classes and the `is-style-*` ones
@@ -121,4 +123,31 @@
       }
     }
   }
+}
+
+// Custom style -- mirrors the Blue style above.
+.contact-us-section.has-block-elements-color.content-block {
+	@include custom.heading-line;
+	.contact-us-cards-wrapper {
+		.contact-us-card {
+			.card-content {
+				p {
+					a {
+						color: custom.$color;
+					}
+				}
+			}
+			.card-button {
+				.cta-button {
+					@include custom.shadow( -10px 10px 0 0 custom.$tint );
+					border: 1px solid custom.$color !important;
+					color: custom.$color !important;
+					&:hover {
+						background-color: custom.$color !important;
+						color: $white !important;
+					}
+				}
+			}
+		}
+	}
 }
