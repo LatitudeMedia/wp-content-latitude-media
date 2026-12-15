@@ -48,19 +48,26 @@
     }
   }
   // Colors set per block in the editor; render.php emits the properties.
-  // `.navigation-menu-wrapper` is needed to outrank the base .nav-button rule
-  // below, which has otherwise-equal specificity and comes later.
+  // Saved blocks can still carry the old `blue-theme` / `pink-theme` classes
+  // next to `is-style-custom`, and those rules above are `!important`, so each
+  // rule here is `!important` too and has more classes than its Pink/Blue
+  // counterpart (same approach as shared/_block-elements-color.scss).
   &.is-style-custom {
     .navigation-menu-wrapper .buttons-container .nav-button {
-      background-color: var(--nav-button-bg-color, $green);
-      color: var(--nav-button-text-color, $white);
+      background-color: var(--nav-button-bg-color, $green) !important;
+      color: var(--nav-button-text-color, $white) !important;
     }
     // Fallbacks match the un-hovered link, so an unset color means no change.
-    // The base `a.active:hover` rule's !important keeps the active link as is,
+    // The active link is left out, so it keeps the base `a.active:hover` look,
     // same as the Pink/Blue styles.
-    .navigation-menu-links a:hover {
-      background-color: var(--nav-link-hover-bg-color, transparent);
-      color: var(--nav-link-hover-text-color, $primary-dark-blue);
+    .navigation-menu-wrapper .navigation-menu-links a:not(.active):hover {
+      background-color: var(--nav-link-hover-bg-color, transparent) !important;
+      color: var(--nav-link-hover-text-color, $primary-dark-blue) !important;
+    }
+    // Active underline shares the hover background; the fallback matches the
+    // default (Green) style.
+    .navigation-menu-wrapper .navigation-menu-links a.active::after {
+      background-color: var(--nav-link-hover-bg-color, $green) !important;
     }
   }
   &.hide-buttons-mobile {

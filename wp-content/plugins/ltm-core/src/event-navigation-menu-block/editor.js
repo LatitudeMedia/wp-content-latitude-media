@@ -1,5 +1,5 @@
 /**
- * Adds "Button colors" and "Link hover colors" panels to this block's Styles
+ * Adds "Button colors" and "Menu hover and active colors" panels to this block's Styles
  * tab in the inspector, shown only while the "Custom" block style is selected.
  *
  * ACF renders this block in `preview` mode, so there is no edit component of
@@ -50,10 +50,10 @@ const withCustomButtonColors = createHigherOrderComponent(
 						] }
 					/>
 					<BufferedPanelColorSettings
-						title={ __( 'Link hover colors', 'ltm' ) }
+						title={ __( 'Menu hover and active colors', 'ltm' ) }
 						colorSettings={ [
 							{
-								label: __( 'Text', 'ltm' ),
+								label: __( 'Text (hover)', 'ltm' ),
 								value: attributes.linkHoverTextColor,
 								onChange: ( linkHoverTextColor ) =>
 									setAttributes( { linkHoverTextColor } ),

@@ -161,7 +161,12 @@ test.describe( 'Event navigation menu block frontend', () => {
 		const event = await createEvent(
 			requestUtils,
 			'Custom Colors Nav Menu Event',
-			blockMarkup( { className: 'is-style-custom', extraAttrs: CUSTOM_COLORS } )
+			// The legacy `blue-theme` class, still on saved blocks (e.g. Flex
+			// Summit 2026), must not override the Custom colors.
+			blockMarkup( {
+				className: 'blue-theme is-style-custom',
+				extraAttrs: CUSTOM_COLORS,
+			} )
 		);
 
 		await page.goto( event.link );
@@ -176,6 +181,15 @@ test.describe( 'Event navigation menu block frontend', () => {
 		await link.hover();
 		await expect( link ).toHaveCSS( 'background-color', 'rgb(170, 187, 204)' );
 		await expect( link ).toHaveCSS( 'color', 'rgb(17, 34, 51)' );
+
+		// The active underline uses the link hover background.
+		await link.click();
+		await expect( link ).toHaveClass( /active/ );
+		expect(
+			await link.evaluate(
+				( el ) => getComputedStyle( el, '::after' ).backgroundColor
+			)
+		).toBe( 'rgb(170, 187, 204)' );
 	} );
 
 	test( 'custom colors are ignored unless the Custom style is selected', async ( {
